@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КОРЛЕОНЕ — закрытый архив</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Jost:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤵</text></svg>">
+    <meta name="description" content="Хроника возвышения и заката сицилийско-американского синдиката. По мотивам вселенной Марио Пьюзо и Фрэнсиса Форда Копполы.">
+    <meta name="theme-color" content="#0C0A08">
+</head>
+<body class="preload">
+    <!-- Обложка: закрытый архив -->
+    <section id="cover" class="cover">
+        <div class="cover__container">
+            <div class="wax-seal">
+                <svg viewBox="0 0 200 200" width="180" height="180">
+                    <circle cx="100" cy="100" r="90" fill="#7E1B26" filter="url(#waxTexture)"/>
+                    <path d="M100,40 C140,40 160,60 160,100 C160,140 140,160 100,160 C60,160 40,140 40,100 C40,60 60,40 100,40 Z" fill="none" stroke="#E8DDC4" stroke-width="4"/>
+                    <text x="100" y="100" text-anchor="middle" dominant-baseline="central" fill="#E8DDC4" font-family="Cormorant" font-size="28" font-weight="600" letter-spacing="3">КОРЛЕОНЕ</text>
+                    <text x="100" y="140" text-anchor="middle" dominant-baseline="central" fill="#E8DDC4" font-family="IBM Plex Mono" font-size="12" opacity="0.7">ЗАКРЫТЫЙ АРХИВ</text>
+                    <circle cx="100" cy="100" r="15" fill="none" stroke="#C4A15E" stroke-width="2" stroke-dasharray="2,2"/>
+                </svg>
+                <div class="wax-seal__shadow"></div>
+            </div>
+            
+            <h1 class="cover__title">ЗАКРЫТЫЙ АРХИВ</h1>
+            <p class="cover__subtitle">Кровь. Честь. Семья.</p>
+            
+            <div class="cover__actions">
+                <button id="openArchive" class="btn btn--primary">
+                    ОТКРЫТЬ АРХИВ
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+                <button id="openSilent" class="btn btn--text">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 3l18 18M9 5h6v4l-2 2H9zM12 9v6"/>
+                    </svg>
+                    открыть в тишине
+                </button>
+            </div>
+            
+            <div class="cover__meta">
+                <span>10 досье</span> · <span>5 глав</span> · <span>79 лет</span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Основной сайт (скрыт до открытия) -->
+    <div id="mainContent" class="main-content hidden">
+        <!-- Навигация -->
+        <nav class="nav" id="nav">
+            <div class="nav__container">
+                <a href="#hero" class="nav__logo">КОРЛЕОНЕ</a>
+                <button class="nav__toggle" id="navToggle" aria-label="Меню" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav__menu">
+                    <li><a href="#dossier" class="nav__link" data-section="01">01 Досье</a></li>
+                    <li><a href="#power" class="nav__link" data-section="02">02 Власть</a></li>
+                    <li><a href="#timeline" class="nav__link" data-section="03">03 Хроника</a></li>
+                    <li><a href="#code" class="nav__link" data-section="04">04 Кодекс</a></li>
+                    <li><a href="#sources" class="nav__link" data-section="05">05 Источники</a></li>
+                </ul>
+            </div>
+        </nav>
+        
+        <!-- Hero -->
+        <section id="hero" class="hero">
+            <div class="hero__content">
+                <h1 class="hero__title">
+                    <span class="hero__title-word hero__title-word--blood">Кровь.</span>
+                    <span class="hero__title-word hero__title-word--honor">Честь.</span>
+                    <span class="hero__title-word hero__title-word--family">Семья.</span>
+                </h1>
+                <p class="hero__subtitle">
+                    Хроника возвышения и заката сицилийско-американского синдиката.
+                    По мотивам вселенной Марио Пьюзо и Фрэнсиса Форда Копполы.
+                </p>
+            </div>
+            <div class="hero__counter">
+                10 досье · 5 глав · 79 лет
+            </div>
+        </section>
+        
+        <!-- 01: Семейные досье -->
+        <section id="dossier" class="section dossier">
+            <div class="section__header">
+                <h2 class="section__title">01 · Семейные досье</h2>
+                <p class="section__subtitle">Десять флип-карточек семейного архива</p>
+            </div>
+            
+            <div class="dossier__grid" id="dossierGrid">
+                <!-- Карточки будут сгенерированы через JavaScript -->
+            </div>
+            
+            <div class="dossier__footnote">
+                Дополнительные лица: Люси Манчини (мать Винсента) и доктор Джулс Сигал.
+            </div>
+        </section>
+        
+        <!-- 02: Порядок власти -->
+        <section id="power" class="section power">
+            <div class="section__header">
+                <h2 class="section__title">02 · Порядок власти</h2>
+                <p class="section__subtitle">Организационная структура семьи Корлеоне</p>
+            </div>
+            
+            <div class="power__container">
+                <div class="power__diagram">
+                    <!-- Диаграмма власти будет создана через JavaScript -->
+                </div>
+                <div class="power__info" id="powerInfo">
+                    <h3 class="power__info-title">Выберите позицию в структуре</h3>
+                    <p class="power__info-description">
+                        Кликните на любую позицию в организационной схеме, чтобы увидеть её подробное досье.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 03: Семья во времени -->
+        <section id="timeline" class="section timeline">
+            <div class="section__header">
+                <h2 class="section__title">03 · Семья во времени</h2>
+                <p class="section__subtitle">Пять эпох в истории семьи Корлеоне</p>
+            </div>
+            
+            <div class="timeline__container">
+                <div class="timeline__progress" id="timelineProgress">
+                    <div class="timeline__progress-bar"></div>
+                </div>
+                
+                <div class="timeline__eras">
+                    <!-- Эпохи будут сгенерированы через JavaScript -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- 04: Кодекс молчания -->
+        <section id="code" class="section code">
+            <div class="section__header">
+                <h2 class="section__title">04 · Кодекс молчания</h2>
+                <p class="section__subtitle">Принципы и правила семейного бизнеса</p>
+            </div>
+            
+            <div class="code__container">
+                <div class="code__quotes">
+                    <div class="code__quote active" id="quote1">
+                        <p class="code__quote-text">«Я верил в Америку. Америка сделала моё состояние. Я давал ей свою дочь, и я пришёл к ней сегодня, как хороший американец.»</p>
+                        <p class="code__quote-author">— Америго Бонасера, ФИЛЬМ I</p>
+                    </div>
+                    <div class="code__quote" id="quote2">
+                        <p class="code__quote-text">«Это не лично, это просто бизнес.»</p>
+                        <p class="code__quote-author">— Майкл Корлеоне, ФИЛЬМ I</p>
+                    </div>
+                    <div class="code__quote" id="quote3">
+                        <p class="code__quote-text">«Никогда больше не говори никому за пределами семьи о том, что ты думаешь.»</p>
+                        <p class="code__quote-author">— Вито — Сонни, ФИЛЬМ I</p>
+                    </div>
+                    <div class="code__quote" id="quote4">
+                        <p class="code__quote-text">«Мужчина, который не проводит время со своей семьёй, никогда не станет настоящим мужчиной.»</p>
+                        <p class="code__quote-author">— Вито Корлеоне, ФИЛЬМ I</p>
+                    </div>
+                </div>
+                
+                <div class="code__controls">
+                    <button class="code__control code__control--prev" id="quotePrev" aria-label="Предыдущая цитата">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    <div class="code__dots">
+                        <button class="code__dot active" data-quote="1"></button>
+                        <button class="code__dot" data-quote="2"></button>
+                        <button class="code__dot" data-quote="3"></button>
+                        <button class="code__dot" data-quote="4"></button>
+                    </div>
+                    <button class="code__control code__control--next" id="quoteNext" aria-label="Следующая цитата">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="code__rules">
+                    <div class="code__rule">
+                        <h3 class="code__rule-title">ОМЕРТА</h3>
+                        <p class="code__rule-description">Закон молчания. Никогда не говорить с властями, никогда не свидетельствовать против своих.</p>
+                    </div>
+                    <div class="code__rule">
+                        <h3 class="code__rule-title">УСЛУГА</h3>
+                        <p class="code__rule-description">Favore — основа всех отношений. Каждая услуга рано или поздно должна быть оплачена.</p>
+                    </div>
+                    <div class="code__rule">
+                        <h3 class="code__rule-title">ВЕНДЕТТА</h3>
+                        <p class="code__rule-description">Кровная месть. Оскорбление семьи требует ответа. Убийство требует смерти.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 05: Источники -->
+        <section id="sources" class="section sources">
+            <div class="section__header">
+                <h2 class="section__title">05 · Источники</h2>
+                <p class="section__subtitle">Канонические материалы и атрибуция</p>
+            </div>
+            
+            <div class="sources__content">
+                <div class="sources__canon">
+                    <h3 class="sources__subtitle">Каноническая сага</h3>
+                    <ul class="sources__list">
+                        <li><strong>Марио Пьюзо «Крестный отец»</strong> (1969) — оригинальный роман</li>
+                        <li><strong>Марио Пьюзо «Сицилиец»</strong> (1984) — история Сальваторе Гильяно</li>
+                        <li><strong>Марк Уайнгарднер «Возвращение крестного отца»</strong> (2004) — книжное продолжение саги</li>
+                    </ul>
+                    
+                    <h3 class="sources__subtitle">Кинотрилогия Фрэнсиса Форда Копполы</h3>
+                    <ul class="sources__list">
+                        <li><strong>Крестный отец</strong> (1972) — Марлон Брандо, Аль Пачино, Джеймс Каан</li>
+                        <li><strong>Крестный отец II</strong> (1974) — Аль Пачино, Роберт Де Ниро, Роберт Дюваль</li>
+                        <li><strong>Крестный отец III</strong> (1990) — Аль Пачино, Энди Гарсиа, София Коппола</li>
+                    </ul>
+                </div>
+                
+                <div class="sources__design">
+                    <h3 class="sources__subtitle">Дизайн-система</h3>
+                    <div class="palette">
+                        <div class="palette__color" style="background-color: #0C0A08;" data-hex="#0C0A08">
+                            <span>Уголь</span><code>#0C0A08</code>
+                        </div>
+                        <div class="palette__color" style="background-color: #241D16;" data-hex="#241D16">
+                            <span>Пепел</span><code>#241D16</code>
+                        </div>
+                        <div class="palette__color" style="background-color: #E8DDC4;" data-hex="#E8DDC4">
+                            <span>Пергамент</span><code>#E8DDC4</code>
+                        </div>
+                        <div class="palette__color" style="background-color: #C06B3E;" data-hex="#C06B3E">
+                            <span>Терракота</span><code>#C06B3E</code>
+                        </div>
+                        <div class="palette__color" style="background-color: #A3A56B;" data-hex="#A3A56B">
+                            <span>Олива</span><code>#A3A56B</code>
+                        </div>
+                        <div class="palette__color" style="background-color: #C4A15E;" data-hex="#C4A15E">
+                            <span>Золото</span><code>#C4A15E</code>
+                        </div>
+                        <div class="palette__color" style="background-color: #7E1B26;" data-hex="#7E1B26">
+                            <span>Бордо</span><code>#7E1B26</code>
+                        </div>
+                        <div class="palette__color" style="background-color: #8FA6B8;" data-hex="#8FA6B8">
+                            <span>Нуар-синий</span><code>#8FA6B8</code>
+                        </div>
+                    </div>
+                    
+                    <div class="typography">
+                        <p class="typography__item"><strong>Cormorant</strong> — антиква для заголовков и цитат</p>
+                        <p class="typography__item"><strong>Jost</strong> — гротеск для основного текста</p>
+                        <p class="typography__item"><strong>IBM Plex Mono</strong> — моноширинный для архивных меток</p>
+                    </div>
+                </div>
+                
+                <div class="sources__attribution" id="imageAttribution">
+                    <h3 class="sources__subtitle">Атрибуция изображений</h3>
+                    <p>Изображения загружаются и проверяются...</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Футер -->
+        <footer class="footer">
+            <div class="footer__container">
+                <p class="footer__disclaimer">
+                    Некоммерческий учебный концепт. Все права на литературных и кинематографических персонажей принадлежат соответствующим правообладателям.
+                </p>
+                <p class="footer__credits">
+                    Создано с уважением к канону Марио Пьюзо и Фрэнсиса Форда Копполы.
+                </p>
+            </div>
+        </footer>
+        
+        <!-- Аудио-панель -->
+        <div class="audio-panel" id="audioPanel">
+            <button class="audio-toggle" id="audioToggle" aria-label="Включить звук">
+                <svg class="audio-icon audio-icon--on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M11 5L6 9H2v6h4l5 4zM15.54 8.46a5 5 0 010 7.07M18.36 5.64a10 10 0 010 14.14"/>
+                </svg>
+                <svg class="audio-icon audio-icon--off hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M11 5L6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/>
+                </svg>
+            </button>
+            <div class="audio-modes">
+                <button class="audio-mode active" data-mode="rain">Нью-Йорк</button>
+                <button class="audio-mode" data-mode="sicily">Сицилия</button>
+                <button class="audio-mode" data-mode="silent">Тишина</button>
+            </div>
+        </div>
+        
+        <!-- Прогресс-бар чтения -->
+        <div class="progress-bar" id="progressBar">
+            <div class="progress-bar__fill"></div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно для изображений -->
+    <div class="modal" id="imageModal">
+        <div class="modal__content">
+            <button class="modal__close" id="modalClose" aria-label="Закрыть">×</button>
+            <img class="modal__image" id="modalImage" alt="">
+            <div class="modal__caption" id="modalCaption"></div>
+        </div>
+    </div>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>
